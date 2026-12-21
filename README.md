@@ -248,8 +248,9 @@ The proofs say nothing about how long a call takes. A program can still end beca
 [RustSec](https://rustsec.org) lists no advisory for `bit-vec`, as of December 2026. Two faults of version 0.10.1 were
 fixed in 0.10.2: `split_off` could keep a word too many, which made `all` and `count_zeros` wrong
 ([#167](https://github.com/contain-rs/bit-vec/issues/167)), and `nor` and `xnor` could say that a bit changed when none
-had ([#165](https://github.com/contain-rs/bit-vec/issues/165)). Here the build refuses both kinds of bug, as the [planted
-ones](#tests) show.
+had ([#165](https://github.com/contain-rs/bit-vec/issues/165)). Here the
+contracts say which bits and words are left, and when the result is `true`, so neither fault fits them. The first kind was
+also [planted](#tests), and the build refused it.
 
 ## What it took
 
