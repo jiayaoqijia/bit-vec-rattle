@@ -1,0 +1,44 @@
+// Copyright 2026 The bit-vec-rattle Authors
+// SPDX-License-Identifier: GPL-3.0-only
+
+//! Some calls on a vector of bits, and a function with a contract.
+
+#![targets("x86_64-linux")]
+
+use bit_vec::BitVec;
+
+/// Moves the first `by` bits to the end, or all of them if there are fewer.
+#[total]
+pub fn rotate(bits: &mut BitVec, by: usize)
+    ensures { bits.new ≡ drop by bits.old ++ take by bits.old }
+{
+    let at = by.min(bits.len());
+    let mut turned = bits.split_off(at);
+    turned.append(bits);
+    *bits = turned;
+}
+
+#[unconfined]
+fn main() {
+    let mut bits = BitVec::from_elem(10, false);
+    bits.set(2, true);
+    bits.push(true);
+    assert!(bits.to_string() == "00100000001");
+    assert!(bits.get(2) == Some(true) && bits.get(11) == None);
+    assert!(bits.count_ones() == 2 && !bits.all());
+
+    // The highest bit of a byte comes first.
+    let mask = BitVec::from_bytes(&[0b1010_0000, 0b0001_0010]);
+    assert!(mask.to_string() == "1010000000010010");
+
+    bits.grow(5, true);
+    let changed = bits.and(&mask);
+    assert!(changed && bits.to_string() == "0010000000010010");
+    assert!(bits.to_bytes() == [0b0010_0000, 0b0001_0010]);
+
+    let rest = bits.split_off(8);
+    assert!(bits.len() == 8 && rest.iter().filter(|&bit| bit).count() == 2);
+
+    rotate(&mut bits, 3);
+    println!("{} {}", bits, rest);
+}

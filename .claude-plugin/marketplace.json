@@ -1,0 +1,15 @@
+{
+  "name": "bit-vec-rattle",
+  "owner": {
+    "name": "jiayaoqijia",
+    "url": "https://github.com/jiayaoqijia"
+  },
+  "description": "Use bit-vec-rattle, a proved `BitVec` for Rattle: a growable list of booleans, 32 to a word, with exact contracts for every bit, every panic and the bytes.",
+  "plugins": [
+    {
+      "name": "bit-vec-rattle",
+      "source": "./",
+      "description": "Use bit-vec-rattle, a proved `BitVec` for Rattle: a growable list of booleans, 32 to a word, with exact contracts for every bit, every panic and the bytes."
+    }
+  ]
+}

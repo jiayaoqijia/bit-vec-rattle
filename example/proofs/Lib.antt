@@ -1,0 +1,36 @@
+-- Copyright 2026 The bit-vec-rattle Authors
+-- SPDX-License-Identifier: GPL-3.0-only
+
+from RattleGenerated.Prelude use ThisTarget
+mod proofs ⦃this_target : ThisTarget⦄ where
+
+from Prim.Native.Nat use min, ℕ, ◌≤◌
+pub from Rattle.core.specs.Lemmas.Auto use auto as default_tactic
+from Rattle.example.crate.needs use rotate-returns-goal
+from native.List use drop, drop_of_length-le, length, take, take_of_length-le
+from std.Bool use Bool
+from std.List use List, ◌++◌
+from std.Logic use inl, inr, ◌⊎◌
+from std.Path use ap, sym, ◌∙◌, ◌≡◌
+
+-- Past the end, `drop` and `take` do the same for every number.
+turned_at : (bits : List Bool) (by at : ℕ) → at ≡ min by (length bits)
+    → drop at bits ++ take at bits ≡ drop by bits ++ take by bits
+turned_at bits by at is =
+    let cases : (at ≡ by) ⊎ ((at ≡ length bits) × length bits ≤ by) = omega only (is) in
+    elim cases [
+      | inl same ↦ ap (λ n. drop n bits ++ take n bits) same
+      | inr (all, past) ↦
+          λ k.
+            (drop_of_length-le bits {i = at} (omega only (all)) ∙ sym (drop_of_length-le bits {i = by} past)) k
+            ++ (take_of_length-le bits {i = at} (omega only (all)) ∙ sym (take_of_length-le bits {i = by} past)) k
+    ]
+
+pub rotate-returns {𝓁} : rotate-returns-goal {𝓁}
+rotate-returns known =
+    let bits = known.args.bits.old in
+    known.end-bits
+    ∙ known.append.ensures.joins
+    ∙ (λ k. known.split_off-turned.ensures.rest k ++ known.split_off-turned.ensures.front k)
+    ∙ turned_at bits known.args.by known.min-at.result
+        (known.min-at.ensures.value ∙ ap (min known.args.by) known.len.ensures.value)

@@ -1,0 +1,12 @@
+{
+  "name": "bit-vec-rattle",
+  "version": "0.1.0",
+  "description": "Use bit-vec-rattle, a proved `BitVec` for Rattle: a growable list of booleans, 32 to a word, with exact contracts for every bit, every panic and the bytes.",
+  "author": {
+    "name": "jiayaoqijia",
+    "url": "https://github.com/jiayaoqijia"
+  },
+  "license": "GPL-3.0-only",
+  "homepage": "https://github.com/jiayaoqijia/bit-vec-rattle",
+  "repository": "https://github.com/jiayaoqijia/bit-vec-rattle"
+}

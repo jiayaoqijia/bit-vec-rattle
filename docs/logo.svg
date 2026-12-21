@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="bit-vec-rattle: a row of bits that grows by one at its end, with a check mark, between brackets">
+  <rect width="128" height="128" rx="28" fill="#16213a"/>
+  <g fill="none" stroke="#4f6fa8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M26 30 H16 V98 H26"/>
+    <path d="M102 30 H112 V98 H102"/>
+  </g>
+  <g fill="none" stroke="#7fa7ff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M34 34 V56"/>
+    <rect x="46" y="34" width="13" height="22" rx="6.5"/>
+    <path d="M71 34 V56"/>
+  </g>
+  <rect x="82" y="33" width="15" height="24" rx="5" fill="none" stroke="#4f6fa8" stroke-width="3" stroke-dasharray="5 4"/>
+  <path d="M46 84 L58 96 L82 70" fill="none" stroke="#5fe3a1" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
